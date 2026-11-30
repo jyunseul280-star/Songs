@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘의 한 곡</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#ECE8F4;--surface:#FFFFFF;--ink:#1F1B3A;--muted:#6A6585;--line:#D5CFE6;--accent:#1F1B3A;--on-accent:#FFFFFF;--label:#F2C230;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16132B;--surface:#221E40;--ink:#F1EEFA;--muted:#A49FC2;--line:#3A3560;--accent:#F2C230;--on-accent:#1F1B3A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16132B;--surface:#221E40;--ink:#F1EEFA;--muted:#A49FC2;--line:#3A3560;--accent:#F2C230;--on-accent:#1F1B3A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6}
+main{max-width:560px;margin:0 auto;padding:28px 20px 48px}
+h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:2.6rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 24px}
+h2{font-size:.95rem;margin:22px 0 10px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.95rem;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.chip:focus-visible,.go:focus-visible,a:focus-visible{outline:3px solid var(--label);outline-offset:2px}
+.go{display:block;width:100%;margin-top:26px;padding:15px;font:inherit;font-size:1.05rem;font-weight:700;border:0;border-radius:14px;background:var(--accent);color:var(--on-accent);cursor:pointer}
+.go:active{transform:scale(.98)}
+.stage{margin-top:30px;background:var(--surface);border-radius:24px;padding:28px 20px;text-align:center;border:1.5px solid var(--line)}
+.vinyl{width:200px;height:200px;margin:0 auto 20px;border-radius:50%;position:relative;
+background:repeating-radial-gradient(circle at center,#15122A 0 2px,#221E40 2px 4px);box-shadow:0 8px 24px rgba(20,16,50,.35)}
+.vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 20%,rgba(255,255,255,.12) 25%,transparent 30% 70%,rgba(255,255,255,.12) 75%,transparent 80%)}
+.vinyl .lab{position:absolute;inset:34%;border-radius:50%;background:var(--label);transition:background .4s;display:grid;place-items:center}
+.vinyl .lab::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--bg)}
+.vinyl.spin{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.vinyl.spin{animation:none}}
+.title{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-size:1.7rem;line-height:1.25;margin:0}
+.artist{color:var(--muted);margin:4px 0 14px}
+.tags{display:flex;justify-content:center;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tag{font-size:.82rem;padding:3px 12px;border-radius:999px;background:var(--bg);color:var(--muted)}
+.play{display:inline-block;border:0;font:inherit;cursor:pointer;padding:11px 22px;border-radius:12px;background:#E5322D;color:#fff;font-weight:700;text-decoration:none}
+.play{margin:4px 2px}.sc{background:#148A3F}
+.emb{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-bottom:16px;background:#000}
+.empty{color:var(--muted);margin:0}
+.hist{margin:28px 0 0;padding:0;list-style:none}
+.hist li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:.92rem}
+.hist span{color:var(--muted);text-align:right}
+.ai{margin-top:36px;padding-top:8px;border-top:1.5px solid var(--line)}
+.aiq{width:100%;padding:13px 14px;font:inherit;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.aiq:focus-visible{outline:3px solid var(--label);outline-offset:2px}
+.ai .go{margin-top:12px}.ai .stage{margin-top:18px;padding:22px 18px}
+.why{margin:0 0 16px;text-align:left;font-size:.95rem}
+.fb{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.note{color:var(--muted);font-size:.85rem;margin:14px 0 0}
+.note button{font:inherit;font-size:.85rem;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0 0 0 6px}
+.theme{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 22px}
+.theme .lbl{font-size:.9rem;color:var(--muted);margin-right:2px}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.sw:focus-visible,.theme input:focus-visible,.theme .reset:focus-visible{outline:3px solid var(--label);outline-offset:2px}
+.theme input[type=color]{width:34px;height:34px;border:0;padding:0;background:none;cursor:pointer}
+.theme .reset{font:inherit;font-size:.85rem;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px}
+#moods{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.chip{flex:none}
+.vinyl .lab{background:var(--label)!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>오늘의 한 곡</h1>
+  <p class="sub">장르를 고르면 어울리는 노래를 골라 드려요.</p>
+  <div class="theme" id="theme" role="group" aria-label="배경색"></div>
+
+  <h2>어떤 장르?</h2>
+  <div class="chips" id="moods" role="group" aria-label="장르"></div>
+
+  <h2>어떤 노래로?</h2>
+  <div class="chips" id="regions" role="group" aria-label="지역"></div>
+
+  <button class="go" id="go">추천받기</button>
+
+  <section class="stage" aria-live="polite">
+    <div class="vinyl" id="vinyl"><div class="lab"></div></div>
+    <div id="card"><p class="empty">버튼을 누르면 첫 곡이 나와요.</p></div>
+  </section>
+
+  
+
+  <ul class="hist" id="hist"></ul>
+</main>
+
+<script>
+var MOODS={
+ "K-pop":"#F29BC0","Britpop":"#F28C6B","Pop":"#F2C230","J-pop":"#7FC8B8"
+};
+var SONGS=[
+ ["Dynamite","BTS","K-pop","국내"],["Hype Boy","NewJeans","K-pop","국내"],["Supernova","aespa","K-pop","국내"],["좋은 날","아이유","K-pop","국내"],
+ ["Supersonic","Oasis","Britpop","해외"],["Wonderwall","Oasis","Britpop","해외"],["Don’t Look Back in Anger","Oasis","Britpop","해외"],["Live Forever","Oasis","Britpop","해외"],["Champagne Supernova","Oasis","Britpop","해외"],
+ ["Levitating","Dua Lipa","Pop","해외"],["Uptown Funk","Mark Ronson, Bruno Mars","Pop","해외"],["Get Lucky","Daft Punk","Pop","해외"],["Blinding Lights","The Weeknd","Pop","해외"],["when the party’s over","Billie Eilish","Pop","해외"],["Golden Hour","JVKE","Pop","해외"],["Perfect","Ed Sheeran","Pop","해외"],["Someone Like You","Adele","Pop","해외"],
+ ["アイドル (Idol)","YOASOBI","J-pop","해외"],["Lemon","요네즈 켄시","J-pop","해외"],["Pretender","Official HIGE DANdism","J-pop","해외"],["新時代 (New Genesis)","Ado","J-pop","해외"],["Bling-Bang-Bang-Born","Creepy Nuts","J-pop","해외"]
+];
+var mood="K-pop", region="전체", last=null, history=[];
+
+function chips(id,list,get,set){
+  var box=document.getElementById(id);
+  box.innerHTML="";
+  list.forEach(function(name){
+    var b=document.createElement("button");
+    b.className="chip";b.type="button";b.textContent=name;
+    b.setAttribute("aria-pressed",get()===name);
+    b.onclick=function(){set(name);Array.prototype.forEach.call(box.children,function(c){c.setAttribute("aria-pressed",c===b)});};
+    box.appendChild(b);
+  });
+}
+chips("moods",Object.keys(MOODS),function(){return mood},function(v){mood=v;document.querySelector(".lab").style.background=MOODS[v]});
+chips("regions",["전체","국내","해외"],function(){return region},function(v){region=v});
+
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+document.getElementById("go").onclick=function(){
+  if(window.__next)window.__next();
+  var pool=SONGS.filter(function(s){return s[2]===mood&&(region==="전체"||s[3]===region)});
+  var card=document.getElementById("card"), vinyl=document.getElementById("vinyl");
+  if(!pool.length){card.innerHTML='<p class="empty">이 조합에는 아직 곡이 없어요. 지역을 \'전체\'로 바꿔 보세요.</p>';vinyl.classList.remove("spin");return}
+  var cand=pool.filter(function(s){return s!==last});
+  var pick=(cand.length?cand:pool)[Math.floor(Math.random()*(cand.length?cand.length:pool.length))];
+  last=pick;if(window.__shown)window.__shown(pick);
+  var q=encodeURIComponent(pick[1]+" "+pick[0]);
+  var play=pick[4]?'<button class="play" id="playbtn" type="button">▶ 바로 재생</button>':'<a class="play" href="https://www.youtube.com/results?search_query='+q+'" target="_blank" rel="noopener">YouTube에서 듣기</a> <a class="play sc" href="https://open.spotify.com/search/'+q+'">Spotify에서 듣기</a>';
+  card.innerHTML='<h3 class="title">'+esc(pick[0])+'</h3><p class="artist">'+esc(pick[1])+'</p>'+
+   '<div class="tags"><span class="tag">'+pick[2]+'</span><span class="tag">'+pick[3]+'</span>'+(pick[5]?'<span class="tag">AI 추가</span>':'')+'</div><div id="slot">'+play+'</div>';
+  var pb=document.getElementById("playbtn");
+  if(pb)pb.onclick=function(){document.getElementById("slot").innerHTML='<iframe class="emb" src="https://www.youtube.com/embed/'+pick[4]+'?autoplay=1&rel=0&playsinline=1" title="'+esc(pick[0])+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'};
+  vinyl.classList.remove("spin");void vinyl.offsetWidth;vinyl.classList.add("spin");
+  history.unshift(pick);history=history.slice(0,5);
+  document.getElementById("hist").innerHTML=history.slice(1).map(function(s){return '<li><strong>'+esc(s[0])+'</strong><span>'+esc(s[1])+'</span></li>'}).join("");
+};
+document.querySelector(".lab").style.background=MOODS[mood];
+</script>
+
+
+<script>
+(function(){
+var K="song-bg-v1",root=document.documentElement,box=document.getElementById("theme");
+var P=[["라일락","#ECE8F4"],["민트","#DDF1EA"],["복숭아","#FBE5DB"],["레몬","#FAF3C8"],["하늘","#DCEBFA"],["밤하늘","#16132B"]];
+var VARS=["--bg","--surface","--ink","--muted","--line","--accent","--on-accent"];
+function rgb(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+function hex(c){return "#"+c.map(function(v){return ("0"+Math.round(v).toString(16)).slice(-2)}).join("")}
+function mix(a,b,t){var x=rgb(a),y=rgb(b);return hex(x.map(function(v,i){return v+(y[i]-v)*t}))}
+function lum(h){var c=rgb(h);return (0.299*c[0]+0.587*c[1]+0.114*c[2])/255}
+function apply(h){
+  var d=lum(h)<0.5,set=function(k,v){root.style.setProperty(k,v)};
+  set("--bg",h);set("--surface",d?mix(h,"#ffffff",.08):mix(h,"#ffffff",.65));
+  set("--ink",d?"#F1EEFA":"#1F1B3A");set("--muted",d?"#B3AED0":"#5F5A7A");
+  set("--line",d?mix(h,"#ffffff",.18):mix(h,"#000000",.12));
+  set("--accent",d?"#F2C230":"#1F1B3A");set("--on-accent",d?"#1F1B3A":"#FFFFFF");
+  root.style.colorScheme=d?"dark":"light";
+}
+function clear(){VARS.forEach(function(v){root.style.removeProperty(v)});root.style.colorScheme=""}
+function store(v){try{if(v)localStorage.setItem(K,v);else localStorage.removeItem(K)}catch(e){}}
+var cur=null;try{var r=localStorage.getItem(K);if(r&&/^#[0-9a-fA-F]{6}$/.test(r))cur=r.toLowerCase()}catch(e){}
+function mark(){Array.prototype.forEach.call(box.querySelectorAll(".sw"),function(b){b.setAttribute("aria-pressed",String(cur===b.dataset.c))});picker.value=cur||"#ece8f4"}
+function pick(h){cur=h.toLowerCase();apply(cur);store(cur);mark()}
+var lbl=document.createElement("span");lbl.className="lbl";lbl.textContent="배경색";box.appendChild(lbl);
+P.forEach(function(p){var b=document.createElement("button");b.type="button";b.className="sw";b.style.background=p[1];b.dataset.c=p[1].toLowerCase();b.setAttribute("aria-label",p[0]);b.title=p[0];b.onclick=function(){pick(p[1])};box.appendChild(b)});
+var picker=document.createElement("input");picker.type="color";picker.setAttribute("aria-label","배경색 직접 고르기");picker.title="직접 고르기";picker.oninput=function(){pick(picker.value)};box.appendChild(picker);
+var rs=document.createElement("button");rs.type="button";rs.className="reset";rs.textContent="기본값";rs.onclick=function(){cur=null;clear();store(null);mark()};box.appendChild(rs);
+if(cur)apply(cur);
+mark();
+})();
+</script>
+<script>
+(function(){
+var D={
+"K-pop":"Butter|BTS;How You Like That|BLACKPINK;Love Dive|IVE;Gangnam Style|PSY",
+"J-pop":"Gurenge|LiSA;Zen Zen Zense|RADWIMPS;Kaikai Kitan|Eve;First Love|Utada Hikaru",
+"Britpop":"Song 2|Blur;Common People|Pulp;Bitter Sweet Symphony|The Verve;Beautiful Ones|Suede;Alright|Supergrass;Some Might Say|Oasis",
+"Pop":"Shake It Off|Taylor Swift;Shape of You|Ed Sheeran;Rolling in the Deep|Adele;Bad Guy|Billie Eilish;Happy|Pharrell Williams;Firework|Katy Perry",
+"City pop":"Plastic Love|Mariya Takeuchi;Stay With Me|Miki Matsubara;Ride on Time|Tatsuro Yamashita;Sparkle|Tatsuro Yamashita;Remember Summer Days|Anri;Midnight Pretenders|Tomoko Aran",
+"Rock":"Bohemian Rhapsody|Queen;Hotel California|Eagles;Free Bird|Lynyrd Skynyrd;Born to Run|Bruce Springsteen;Don’t Stop Believin’|Journey;Livin’ on a Prayer|Bon Jovi",
+"Indie rock":"Mr. Brightside|The Killers;Do I Wanna Know?|Arctic Monkeys;Float On|Modest Mouse;Last Nite|The Strokes;Take Me Out|Franz Ferdinand;Seven Nation Army|The White Stripes",
+"R&B":"No Scrubs|TLC;Fallin’|Alicia Keys;Say My Name|Destiny’s Child;Crazy in Love|Beyoncé;Ordinary People|John Legend;Adorn|Miguel",
+"Hip-hop":"Lose Yourself|Eminem;Juicy|The Notorious B.I.G.;N.Y. State of Mind|Nas;Gold Digger|Kanye West;Straight Outta Compton|N.W.A;Nuthin’ but a G Thang|Dr. Dre",
+"Reggae":"No Woman, No Cry|Bob Marley;Three Little Birds|Bob Marley;Could You Be Loved|Bob Marley;Red Red Wine|UB40;Buffalo Soldier|Bob Marley;Israelites|Desmond Dekker",
+"Jazz":"Take Five|Dave Brubeck;So What|Miles Davis;Blue in Green|Miles Davis;Summertime|Ella Fitzgerald;My Favorite Things|John Coltrane;What a Wonderful World|Louis Armstrong",
+"Folk":"Blowin’ in the Wind|Bob Dylan;The Sound of Silence|Simon & Garfunkel;Fast Car|Tracy Chapman;Landslide|Fleetwood Mac;Hallelujah|Leonard Cohen;Both Sides, Now|Joni Mitchell",
+"Classical":"Clair de Lune|Claude Debussy;Moonlight Sonata|Ludwig van Beethoven;Canon in D|Johann Pachelbel;Spring (The Four Seasons)|Antonio Vivaldi;Nocturne Op. 9 No. 2|Frédéric Chopin;Gymnopédie No. 1|Erik Satie",
+"EDM":"Levels|Avicii;Wake Me Up|Avicii;Titanium|David Guetta;Animals|Martin Garrix;Clarity|Zedd;Don’t You Worry Child|Swedish House Mafia",
+"Metal":"Master of Puppets|Metallica;Paranoid|Black Sabbath;Breaking the Law|Judas Priest;The Number of the Beast|Iron Maiden;Enter Sandman|Metallica;Ace of Spades|Motörhead"
+};
+var seen={};SONGS.forEach(function(x){seen[(x[0]+"|"+x[1]).toLowerCase()]=1});
+var n=Object.keys(MOODS).length;
+Object.keys(D).forEach(function(g){
+  if(!MOODS[g])MOODS[g]="hsl("+((n++*47)%360)+" 62% 70%)";
+  D[g].split(";").forEach(function(p){var a=p.split("|"),k=p.toLowerCase();if(a.length<2||seen[k])return;seen[k]=1;SONGS.push([a[0].trim(),a[1].trim(),g,g==="K-pop"?"국내":"해외"])});
+});
+chips("moods",Object.keys(MOODS),function(){return mood},function(v){mood=v;document.querySelector(".lab").style.background=MOODS[v]});
+})();
+</script>
+</body>
+</html>
