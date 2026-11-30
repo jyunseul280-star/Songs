@@ -185,11 +185,40 @@ var D={
 "EDM":"Levels|Avicii;Wake Me Up|Avicii;Titanium|David Guetta;Animals|Martin Garrix;Clarity|Zedd;Don’t You Worry Child|Swedish House Mafia",
 "Metal":"Master of Puppets|Metallica;Paranoid|Black Sabbath;Breaking the Law|Judas Priest;The Number of the Beast|Iron Maiden;Enter Sandman|Metallica;Ace of Spades|Motörhead"
 };
+var E={
+"K-pop":"Ditto|NewJeans;Super Shy|NewJeans;ANTIFRAGILE|LE SSERAFIM;Next Level|aespa;Kitsch|IVE",
+"J-pop":"Dried Flower|Yuuri;Subtitle|Official HIGE DANdism;Mela!|Ryokuoushoku Shakai;Specialz|King Gnu;Hakujitsu|King Gnu",
+"Britpop":"Parklife|Blur;Girls & Boys|Blur;Disco 2000|Pulp;Roll with It|Oasis;She’s Electric|Oasis",
+"Pop":"Stay|The Kid LAROI & Justin Bieber;As It Was|Harry Styles;Flowers|Miley Cyrus;Anti-Hero|Taylor Swift;Espresso|Sabrina Carpenter",
+"City pop":"Down Town|Sugar Babe;Last Summer Whisper|Anri;September|Mariya Takeuchi",
+"Rock":"Dream On|Aerosmith;Sweet Home Alabama|Lynyrd Skynyrd;Come Together|The Beatles;Gimme Shelter|The Rolling Stones;Layla|Eric Clapton",
+"Indie rock":"Pumped Up Kicks|Foster the People;1901|Phoenix;Reptilia|The Strokes;505|Arctic Monkeys;Kids|MGMT",
+"Hip-hop":"Alright|Kendrick Lamar;Empire State of Mind|Jay-Z;Still D.R.E.|Dr. Dre;God’s Plan|Drake;C.R.E.A.M.|Wu-Tang Clan",
+"R&B":"Redbone|Childish Gambino;Best Part|Daniel Caesar & H.E.R.;Love on Top|Beyoncé;Pink + White|Frank Ocean;Nights|Frank Ocean",
+"Jazz":"Round Midnight|Thelonious Monk;All Blues|Miles Davis;Giant Steps|John Coltrane;Misty|Erroll Garner;Autumn Leaves|Cannonball Adderley",
+"Classical":"Für Elise|Ludwig van Beethoven;Eine kleine Nachtmusik|Wolfgang Amadeus Mozart;Ride of the Valkyries|Richard Wagner;The Blue Danube|Johann Strauss II;Swan Lake|Pyotr Ilyich Tchaikovsky",
+"EDM":"Strobe|deadmau5;Ghosts ’n’ Stuff|deadmau5;Lean On|Major Lazer & DJ Snake;Faded|Alan Walker;Summer|Calvin Harris",
+"Metal":"Painkiller|Judas Priest;Ride the Lightning|Metallica;Symphony of Destruction|Megadeth;Walk|Pantera;Raining Blood|Slayer",
+"Folk":"Mr. Tambourine Man|Bob Dylan;Big Yellow Taxi|Joni Mitchell;Wagon Wheel|Old Crow Medicine Show;Skinny Love|Bon Iver;The Cave|Mumford & Sons",
+"Reggae":"One Love|Bob Marley;Is This Love|Bob Marley;Many Rivers to Cross|Jimmy Cliff;The Harder They Come|Jimmy Cliff"
+};
+Object.keys(E).forEach(function(g){D[g]=(D[g]?D[g]+";":"")+E[g]});
+var F={
+"City pop":"춘천 가는 기차|김현철|K;오랜만에|김현철|K;사랑하기 때문에|유재하|K;가리워진 길|유재하|K;붉은 노을|이문세|K;소녀|이문세|K;광화문 연가|이문세|K;옛사랑|이문세|K;휘파람|이문세|K;깊은 밤을 날아서|이문세|K;희망사항|변진섭|K;너에게로 또다시|변진섭|K;숙녀에게|변진섭|K;같이 걸을까|변진섭|K;J에게|이선희|K;알고 싶어요|이선희|K;나 항상 그대를|이선희|K;내 사랑 내 곁에|김현식|K;비처럼 음악처럼|김현식|K;사랑했어요|김현식|K;골목길|김현식|K",
+"Rock":"그것만이 내 세상|들국화|K;걱정 말아요 그대|들국화|K;행진|들국화|K;말 달리자|크라잉넛|K;낭만 고양이|체리필터|K;Hey Hey Hey|자우림|K;일탈|자우림|K;습관|롤러코스터|K;나는 나비|윤도현밴드|K;사랑했나봐|윤도현|K;날아라 병아리|N.EX.T|K;나를 슬프게 하는 것들|김경호|K;Never Ending Story|부활|K;주저하는 연인들을 위해|잔나비|K;한 페이지가 될 수 있게|DAY6|K;기억을 걷는 시간|넬|K",
+"Indie rock":"TOMBOY|혁오|K;Wi Ing Wi Ing|혁오|K;Panda Bear|혁오|K;싸구려 커피|장기하와 얼굴들|K;Everything|검정치마|K;난춘|새소년|K;NO PAIN|실리카겔|K;사랑은 은하수 다방에서|10cm|K;그게 아니고|10cm|K",
+"Hip-hop":"난 알아요|서태지와 아이들|K;하여가|서태지와 아이들|K;Come Back Home|서태지와 아이들|K;Monster|드렁큰타이거|K;Fly|에픽하이|K;Love Love Love|에픽하이|K;Born Hater|에픽하이|K;Ring My Bell|다이나믹 듀오|K;출첵|다이나믹 듀오|K;아무노래|지코|K;The Anecdote|이센스|K;METEOR|창모|K;Day Day|비와이|K",
+"R&B":"Beautiful|Crush|K;잊어버리지 마|Crush|K;Instagram|Dean|K;양화대교|Zion.T|K;눈|Zion.T|K;야생화|박효신|K;눈의 꽃|박효신|K;Heaven|에일리|K;Fine|태연|K;I|태연|K;썸|소유 & 정기고|K;All I Wanna Do|Jay Park|K;Square|백예린|K;Bye bye my blue|백예린|K",
+"Folk":"서른 즈음에|김광석|K;이등병의 편지|김광석|K;먼지가 되어|김광석|K;사랑했지만|김광석|K;아침이슬|양희은|K;한계령|양희은|K;여수 밤바다|버스커버스커|K;벚꽃 엔딩|버스커버스커|K",
+"Pop":"Blueming|아이유|K;Celebrity|아이유|K;밤편지|아이유|K;밤양갱|비비|K;신호등|이무진|K;좋니|윤종신|K;그녀는 예뻤다|박진영|K;거리에서|성시경|K;두 사람|성시경|K;달팽이|패닉|K;하늘을 달리다|이적|K;Bounce|조용필|K;단발머리|조용필|K;킬리만자로의 표범|조용필|K;여행을 떠나요|조용필|K;사랑은 늘 도망가|임영웅|K",
+"K-pop":"Gee|소녀시대;Tell Me|Wonder Girls;Haru Haru|BIGBANG;Fantastic Baby|BIGBANG;Bang Bang Bang|BIGBANG;I Am the Best|2NE1;Ring Ding Dong|SHINee;Mirotic|TVXQ;Sorry, Sorry|Super Junior;Mister|KARA;DDU-DU DDU-DU|BLACKPINK;Kill This Love|BLACKPINK;Cheer Up|TWICE;TT|TWICE;Psycho|Red Velvet;Red Flavor|Red Velvet;Growl|EXO;Love Shot|EXO;Spring Day|BTS;Fire|BTS;Boy With Luv|BTS;God’s Menu|Stray Kids;OMG|NewJeans;I AM|IVE;Perfect Night|LE SSERAFIM;Crooked|G-DRAGON;Gentleman|PSY;Super|SEVENTEEN"
+};
+Object.keys(F).forEach(function(g){D[g]=(D[g]?D[g]+";":"")+F[g]});
 var seen={};SONGS.forEach(function(x){seen[(x[0]+"|"+x[1]).toLowerCase()]=1});
 var n=Object.keys(MOODS).length;
 Object.keys(D).forEach(function(g){
   if(!MOODS[g])MOODS[g]="hsl("+((n++*47)%360)+" 62% 70%)";
-  D[g].split(";").forEach(function(p){var a=p.split("|"),k=p.toLowerCase();if(a.length<2||seen[k])return;seen[k]=1;SONGS.push([a[0].trim(),a[1].trim(),g,g==="K-pop"?"국내":"해외"])});
+  D[g].split(";").forEach(function(p){var a=p.split("|"),k=(a[0]+"|"+a[1]).toLowerCase();if(a.length<2||seen[k])return;seen[k]=1;SONGS.push([a[0].trim(),a[1].trim(),g,(g==="K-pop"||a[2]==="K")?"국내":"해외"])});
 });
 chips("moods",Object.keys(MOODS),function(){return mood},function(v){mood=v;document.querySelector(".lab").style.background=MOODS[v]});
 })();
