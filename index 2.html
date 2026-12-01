@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘의 한 곡</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#ECE8F4;--surface:#FFFFFF;--ink:#1F1B3A;--muted:#6A6585;--line:#D5CFE6;--accent:#1F1B3A;--on-accent:#FFFFFF;--label:#F2C230;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16132B;--surface:#221E40;--ink:#F1EEFA;--muted:#A49FC2;--line:#3A3560;--accent:#F2C230;--on-accent:#1F1B3A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16132B;--surface:#221E40;--ink:#F1EEFA;--muted:#A49FC2;--line:#3A3560;--accent:#F2C230;--on-accent:#1F1B3A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6}
+main{max-width:560px;margin:0 auto;padding:28px 20px 48px}
+h1{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:2.6rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 24px}
+h2{font-size:.95rem;margin:22px 0 10px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.95rem;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.chip:focus-visible,.go:focus-visible,a:focus-visible{outline:3px solid var(--label);outline-offset:2px}
+.go{display:block;width:100%;margin-top:26px;padding:15px;font:inherit;font-size:1.05rem;font-weight:700;border:0;border-radius:14px;background:var(--accent);color:var(--on-accent);cursor:pointer}
+.go:active{transform:scale(.98)}
+.stage{margin-top:30px;background:var(--surface);border-radius:24px;padding:28px 20px;text-align:center;border:1.5px solid var(--line)}
+.vinyl{width:200px;height:200px;margin:0 auto 20px;border-radius:50%;position:relative;
+background:repeating-radial-gradient(circle at center,#15122A 0 2px,#221E40 2px 4px);box-shadow:0 8px 24px rgba(20,16,50,.35)}
+.vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 20%,rgba(255,255,255,.12) 25%,transparent 30% 70%,rgba(255,255,255,.12) 75%,transparent 80%)}
+.vinyl .lab{position:absolute;inset:34%;border-radius:50%;background:var(--label);transition:background .4s;display:grid;place-items:center}
+.vinyl .lab::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--bg)}
+.vinyl.spin{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.vinyl.spin{animation:none}}
+.title{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-size:1.7rem;line-height:1.25;margin:0}
+.artist{color:var(--muted);margin:4px 0 14px}
+.tags{display:flex;justify-content:center;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tag{font-size:.82rem;padding:3px 12px;border-radius:999px;background:var(--bg);color:var(--muted)}
+.play{display:inline-block;border:0;font:inherit;cursor:pointer;padding:11px 22px;border-radius:12px;background:#E5322D;color:#fff;font-weight:700;text-decoration:none}
+.play{margin:4px 2px}.sc{background:#148A3F}
+.emb{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-bottom:16px;background:#000}
+.empty{color:var(--muted);margin:0}
+.hist{margin:28px 0 0;padding:0;list-style:none}
+.hist li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:.92rem}
+.hist span{color:var(--muted);text-align:right}
+.ai{margin-top:36px;padding-top:8px;border-top:1.5px solid var(--line)}
+.aiq{width:100%;padding:13px 14px;font:inherit;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.aiq:focus-visible{outline:3px solid var(--label);outline-offset:2px}
+.ai .go{margin-top:12px}.ai .stage{margin-top:18px;padding:22px 18px}
+.why{margin:0 0 16px;text-align:left;font-size:.95rem}
+.fb{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.note{color:var(--muted);font-size:.85rem;margin:14px 0 0}
+.note button{font:inherit;font-size:.85rem;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0 0 0 6px}
+.theme{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 22px}
+.theme .lbl{font-size:.9rem;color:var(--muted);margin-right:2px}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.sw:focus-visible,.theme input:focus-visible,.theme .reset:focus-visible{outline:3px solid var(--label);outline-offset:2px}
+.theme input[type=color]{width:34px;height:34px;border:0;padding:0;background:none;cursor:pointer}
+.theme .reset{font:inherit;font-size:.85rem;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:4px}
+#moods{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.chip{flex:none}
+.vinyl .lab{background:var(--label)!important}
+.acct{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 20px}
+.acct .panel{width:100%;display:grid;gap:8px}
+.acct .row{display:flex;gap:8px}.acct .row .chip{flex:1;text-align:center}
+.tinfo{font-size:.85rem;color:var(--muted)}
+#savedbox{margin-top:26px}#savedbox h2{margin:0 0 6px}
+.hist .x{font:inherit;font-size:.8rem;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0 0 0 10px}
+.hist li a{color:var(--ink);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>오늘의 한 곡</h1>
+  <p class="sub">장르를 고르면 어울리는 노래를 골라 드려요.</p>
+  <div class="theme" id="theme" role="group" aria-label="배경색"></div>
+  <div class="acct" id="acct" hidden></div>
+
+  <h2>어떤 장르?</h2>
+  <div class="chips" id="moods" role="group" aria-label="장르"></div>
+
+  <h2>어떤 노래로?</h2>
+  <div class="chips" id="regions" role="group" aria-label="지역"></div>
+
+  <button class="go" id="go">추천받기</button>
+
+  <section class="stage" aria-live="polite">
+    <div class="vinyl" id="vinyl"><div class="lab"></div></div>
+    <div id="card"><p class="empty">버튼을 누르면 첫 곡이 나와요.</p></div>
+  </section>
+
+  
+
+  <ul class="hist" id="hist"></ul>
+  <section id="savedbox" hidden><h2>저장한 노래</h2><ul class="hist" id="savedlist"></ul></section>
+</main>
+
+<script>
+var MOODS={
+ "K-pop":"#F29BC0","Britpop":"#F28C6B","Pop":"#F2C230","J-pop":"#7FC8B8"
+};
+var SONGS=[
+ ["Dynamite","BTS","K-pop","국내"],["Hype Boy","NewJeans","K-pop","국내"],["Supernova","aespa","K-pop","국내"],["좋은 날","아이유","K-pop","국내"],
+ ["Supersonic","Oasis","Britpop","해외"],["Wonderwall","Oasis","Britpop","해외"],["Don’t Look Back in Anger","Oasis","Britpop","해외"],["Live Forever","Oasis","Britpop","해외"],["Champagne Supernova","Oasis","Britpop","해외"],
+ ["Levitating","Dua Lipa","Pop","해외"],["Uptown Funk","Mark Ronson, Bruno Mars","Pop","해외"],["Get Lucky","Daft Punk","Pop","해외"],["Blinding Lights","The Weeknd","Pop","해외"],["when the party’s over","Billie Eilish","Pop","해외"],["Golden Hour","JVKE","Pop","해외"],["Perfect","Ed Sheeran","Pop","해외"],["Someone Like You","Adele","Pop","해외"],
+ ["アイドル (Idol)","YOASOBI","J-pop","해외"],["Lemon","요네즈 켄시","J-pop","해외"],["Pretender","Official HIGE DANdism","J-pop","해외"],["新時代 (New Genesis)","Ado","J-pop","해외"],["Bling-Bang-Bang-Born","Creepy Nuts","J-pop","해외"]
+];
+var mood="K-pop", region="전체", last=null, history=[];
+
+function chips(id,list,get,set){
+  var box=document.getElementById(id);
+  box.innerHTML="";
+  list.forEach(function(name){
+    var b=document.createElement("button");
+    b.className="chip";b.type="button";b.textContent=name;
+    b.setAttribute("aria-pressed",get()===name);
+    b.onclick=function(){set(name);Array.prototype.forEach.call(box.children,function(c){c.setAttribute("aria-pressed",c===b)});};
+    box.appendChild(b);
+  });
+}
+chips("moods",Object.keys(MOODS),function(){return mood},function(v){mood=v;document.querySelector(".lab").style.background=MOODS[v]});
+chips("regions",["전체","국내","해외"],function(){return region},function(v){region=v});
+
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+document.getElementById("go").onclick=function(){
+  if(window.__next)window.__next();
+  var pool=SONGS.filter(function(s){return s[2]===mood&&(region==="전체"||s[3]===region)});
+  var card=document.getElementById("card"), vinyl=document.getElementById("vinyl");
+  if(!pool.length){card.innerHTML='<p class="empty">이 조합에는 아직 곡이 없어요. 지역을 \'전체\'로 바꿔 보세요.</p>';vinyl.classList.remove("spin");return}
+  var cand=pool.filter(function(s){return s!==last});
+  var arr=cand.length?cand:pool;var pick=window.__weighted?window.__weighted(arr):arr[Math.floor(Math.random()*arr.length)];
+  last=pick;if(window.__shown)window.__shown(pick);
+  var q=encodeURIComponent(pick[1]+" "+pick[0]);
+  var play=pick[4]?'<button class="play" id="playbtn" type="button">▶ 바로 재생</button>':'<a class="play" href="https://www.youtube.com/results?search_query='+q+'" target="_blank" rel="noopener">YouTube에서 듣기</a> <a class="play sc" href="https://open.spotify.com/search/'+q+'">Spotify에서 듣기</a>';
+  card.innerHTML='<h3 class="title">'+esc(pick[0])+'</h3><p class="artist">'+esc(pick[1])+'</p>'+
+   '<div class="tags"><span class="tag">'+pick[2]+'</span><span class="tag">'+pick[3]+'</span>'+(pick[5]?'<span class="tag">AI 추가</span>':'')+'</div><div id="slot">'+play+'</div>';
+  var pb=document.getElementById("playbtn");
+  if(pb)pb.onclick=function(){document.getElementById("slot").innerHTML='<iframe class="emb" src="https://www.youtube.com/embed/'+pick[4]+'?autoplay=1&rel=0&playsinline=1" title="'+esc(pick[0])+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'};
+  vinyl.classList.remove("spin");void vinyl.offsetWidth;vinyl.classList.add("spin");
+  history.unshift(pick);history=history.slice(0,5);
+  document.getElementById("hist").innerHTML=history.slice(1).map(function(s){return '<li><strong>'+esc(s[0])+'</strong><span>'+esc(s[1])+'</span></li>'}).join("");
+};
+document.querySelector(".lab").style.background=MOODS[mood];
+</script>
+
+
+<script>
+(function(){
+var K="song-bg-v1",root=document.documentElement,box=document.getElementById("theme");
+var P=[["라일락","#ECE8F4"],["민트","#DDF1EA"],["복숭아","#FBE5DB"],["레몬","#FAF3C8"],["하늘","#DCEBFA"],["밤하늘","#16132B"]];
+var VARS=["--bg","--surface","--ink","--muted","--line","--accent","--on-accent"];
+function rgb(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+function hex(c){return "#"+c.map(function(v){return ("0"+Math.round(v).toString(16)).slice(-2)}).join("")}
+function mix(a,b,t){var x=rgb(a),y=rgb(b);return hex(x.map(function(v,i){return v+(y[i]-v)*t}))}
+function lum(h){var c=rgb(h);return (0.299*c[0]+0.587*c[1]+0.114*c[2])/255}
+function apply(h){
+  var d=lum(h)<0.5,set=function(k,v){root.style.setProperty(k,v)};
+  set("--bg",h);set("--surface",d?mix(h,"#ffffff",.08):mix(h,"#ffffff",.65));
+  set("--ink",d?"#F1EEFA":"#1F1B3A");set("--muted",d?"#B3AED0":"#5F5A7A");
+  set("--line",d?mix(h,"#ffffff",.18):mix(h,"#000000",.12));
+  set("--accent",d?"#F2C230":"#1F1B3A");set("--on-accent",d?"#1F1B3A":"#FFFFFF");
+  root.style.colorScheme=d?"dark":"light";
+}
+function clear(){VARS.forEach(function(v){root.style.removeProperty(v)});root.style.colorScheme=""}
+function store(v){try{if(v)localStorage.setItem(K,v);else localStorage.removeItem(K)}catch(e){}}
+var cur=null;try{var r=localStorage.getItem(K);if(r&&/^#[0-9a-fA-F]{6}$/.test(r))cur=r.toLowerCase()}catch(e){}
+function mark(){Array.prototype.forEach.call(box.querySelectorAll(".sw"),function(b){b.setAttribute("aria-pressed",String(cur===b.dataset.c))});picker.value=cur||"#ece8f4"}
+function pick(h){cur=h.toLowerCase();apply(cur);store(cur);mark()}
+var lbl=document.createElement("span");lbl.className="lbl";lbl.textContent="배경색";box.appendChild(lbl);
+P.forEach(function(p){var b=document.createElement("button");b.type="button";b.className="sw";b.style.background=p[1];b.dataset.c=p[1].toLowerCase();b.setAttribute("aria-label",p[0]);b.title=p[0];b.onclick=function(){pick(p[1])};box.appendChild(b)});
+var picker=document.createElement("input");picker.type="color";picker.setAttribute("aria-label","배경색 직접 고르기");picker.title="직접 고르기";picker.oninput=function(){pick(picker.value)};box.appendChild(picker);
+var rs=document.createElement("button");rs.type="button";rs.className="reset";rs.textContent="기본값";rs.onclick=function(){cur=null;clear();store(null);mark()};box.appendChild(rs);
+if(cur)apply(cur);
+mark();
+})();
+</script>
+<script>
+(function(){
+var D={
+"K-pop":"Butter|BTS;How You Like That|BLACKPINK;Love Dive|IVE;Gangnam Style|PSY",
+"J-pop":"Gurenge|LiSA;Zen Zen Zense|RADWIMPS;Kaikai Kitan|Eve;First Love|Utada Hikaru",
+"Britpop":"Song 2|Blur;Common People|Pulp;Bitter Sweet Symphony|The Verve;Beautiful Ones|Suede;Alright|Supergrass;Some Might Say|Oasis",
+"Pop":"Shake It Off|Taylor Swift;Shape of You|Ed Sheeran;Rolling in the Deep|Adele;Bad Guy|Billie Eilish;Happy|Pharrell Williams;Firework|Katy Perry",
+"City pop":"Plastic Love|Mariya Takeuchi;Stay With Me|Miki Matsubara;Ride on Time|Tatsuro Yamashita;Sparkle|Tatsuro Yamashita;Remember Summer Days|Anri;Midnight Pretenders|Tomoko Aran",
+"Rock":"Bohemian Rhapsody|Queen;Hotel California|Eagles;Free Bird|Lynyrd Skynyrd;Born to Run|Bruce Springsteen;Don’t Stop Believin’|Journey;Livin’ on a Prayer|Bon Jovi",
+"Indie rock":"Mr. Brightside|The Killers;Do I Wanna Know?|Arctic Monkeys;Float On|Modest Mouse;Last Nite|The Strokes;Take Me Out|Franz Ferdinand;Seven Nation Army|The White Stripes",
+"R&B":"No Scrubs|TLC;Fallin’|Alicia Keys;Say My Name|Destiny’s Child;Crazy in Love|Beyoncé;Ordinary People|John Legend;Adorn|Miguel",
+"Hip-hop":"Lose Yourself|Eminem;Juicy|The Notorious B.I.G.;N.Y. State of Mind|Nas;Gold Digger|Kanye West;Straight Outta Compton|N.W.A;Nuthin’ but a G Thang|Dr. Dre",
+"Reggae":"No Woman, No Cry|Bob Marley;Three Little Birds|Bob Marley;Could You Be Loved|Bob Marley;Red Red Wine|UB40;Buffalo Soldier|Bob Marley;Israelites|Desmond Dekker",
+"Jazz":"Take Five|Dave Brubeck;So What|Miles Davis;Blue in Green|Miles Davis;Summertime|Ella Fitzgerald;My Favorite Things|John Coltrane;What a Wonderful World|Louis Armstrong",
+"Folk":"Blowin’ in the Wind|Bob Dylan;The Sound of Silence|Simon & Garfunkel;Fast Car|Tracy Chapman;Landslide|Fleetwood Mac;Hallelujah|Leonard Cohen;Both Sides, Now|Joni Mitchell",
+"Classical":"Clair de Lune|Claude Debussy;Moonlight Sonata|Ludwig van Beethoven;Canon in D|Johann Pachelbel;Spring (The Four Seasons)|Antonio Vivaldi;Nocturne Op. 9 No. 2|Frédéric Chopin;Gymnopédie No. 1|Erik Satie",
+"EDM":"Levels|Avicii;Wake Me Up|Avicii;Titanium|David Guetta;Animals|Martin Garrix;Clarity|Zedd;Don’t You Worry Child|Swedish House Mafia",
+"Metal":"Master of Puppets|Metallica;Paranoid|Black Sabbath;Breaking the Law|Judas Priest;The Number of the Beast|Iron Maiden;Enter Sandman|Metallica;Ace of Spades|Motörhead"
+};
+var E={
+"K-pop":"Ditto|NewJeans;Super Shy|NewJeans;ANTIFRAGILE|LE SSERAFIM;Next Level|aespa;Kitsch|IVE",
+"J-pop":"Dried Flower|Yuuri;Subtitle|Official HIGE DANdism;Mela!|Ryokuoushoku Shakai;Specialz|King Gnu;Hakujitsu|King Gnu",
+"Britpop":"Parklife|Blur;Girls & Boys|Blur;Disco 2000|Pulp;Roll with It|Oasis;She’s Electric|Oasis",
+"Pop":"Stay|The Kid LAROI & Justin Bieber;As It Was|Harry Styles;Flowers|Miley Cyrus;Anti-Hero|Taylor Swift;Espresso|Sabrina Carpenter",
+"City pop":"Down Town|Sugar Babe;Last Summer Whisper|Anri;September|Mariya Takeuchi",
+"Rock":"Dream On|Aerosmith;Sweet Home Alabama|Lynyrd Skynyrd;Come Together|The Beatles;Gimme Shelter|The Rolling Stones;Layla|Eric Clapton",
+"Indie rock":"Pumped Up Kicks|Foster the People;1901|Phoenix;Reptilia|The Strokes;505|Arctic Monkeys;Kids|MGMT",
+"Hip-hop":"Alright|Kendrick Lamar;Empire State of Mind|Jay-Z;Still D.R.E.|Dr. Dre;God’s Plan|Drake;C.R.E.A.M.|Wu-Tang Clan",
+"R&B":"Redbone|Childish Gambino;Best Part|Daniel Caesar & H.E.R.;Love on Top|Beyoncé;Pink + White|Frank Ocean;Nights|Frank Ocean",
+"Jazz":"Round Midnight|Thelonious Monk;All Blues|Miles Davis;Giant Steps|John Coltrane;Misty|Erroll Garner;Autumn Leaves|Cannonball Adderley",
+"Classical":"Für Elise|Ludwig van Beethoven;Eine kleine Nachtmusik|Wolfgang Amadeus Mozart;Ride of the Valkyries|Richard Wagner;The Blue Danube|Johann Strauss II;Swan Lake|Pyotr Ilyich Tchaikovsky",
+"EDM":"Strobe|deadmau5;Ghosts ’n’ Stuff|deadmau5;Lean On|Major Lazer & DJ Snake;Faded|Alan Walker;Summer|Calvin Harris",
+"Metal":"Painkiller|Judas Priest;Ride the Lightning|Metallica;Symphony of Destruction|Megadeth;Walk|Pantera;Raining Blood|Slayer",
+"Folk":"Mr. Tambourine Man|Bob Dylan;Big Yellow Taxi|Joni Mitchell;Wagon Wheel|Old Crow Medicine Show;Skinny Love|Bon Iver;The Cave|Mumford & Sons",
+"Reggae":"One Love|Bob Marley;Is This Love|Bob Marley;Many Rivers to Cross|Jimmy Cliff;The Harder They Come|Jimmy Cliff"
+};
+Object.keys(E).forEach(function(g){D[g]=(D[g]?D[g]+";":"")+E[g]});
+var F={
+"City pop":"춘천 가는 기차|김현철|K;오랜만에|김현철|K;사랑하기 때문에|유재하|K;가리워진 길|유재하|K;붉은 노을|이문세|K;소녀|이문세|K;광화문 연가|이문세|K;옛사랑|이문세|K;휘파람|이문세|K;깊은 밤을 날아서|이문세|K;희망사항|변진섭|K;너에게로 또다시|변진섭|K;숙녀에게|변진섭|K;같이 걸을까|변진섭|K;J에게|이선희|K;알고 싶어요|이선희|K;나 항상 그대를|이선희|K;내 사랑 내 곁에|김현식|K;비처럼 음악처럼|김현식|K;사랑했어요|김현식|K;골목길|김현식|K",
+"Rock":"그것만이 내 세상|들국화|K;걱정 말아요 그대|들국화|K;행진|들국화|K;말 달리자|크라잉넛|K;낭만 고양이|체리필터|K;Hey Hey Hey|자우림|K;일탈|자우림|K;습관|롤러코스터|K;나는 나비|윤도현밴드|K;사랑했나봐|윤도현|K;날아라 병아리|N.EX.T|K;나를 슬프게 하는 것들|김경호|K;Never Ending Story|부활|K;주저하는 연인들을 위해|잔나비|K;한 페이지가 될 수 있게|DAY6|K;기억을 걷는 시간|넬|K",
+"Indie rock":"TOMBOY|혁오|K;Wi Ing Wi Ing|혁오|K;Panda Bear|혁오|K;싸구려 커피|장기하와 얼굴들|K;Everything|검정치마|K;난춘|새소년|K;NO PAIN|실리카겔|K;사랑은 은하수 다방에서|10cm|K;그게 아니고|10cm|K",
+"Hip-hop":"난 알아요|서태지와 아이들|K;하여가|서태지와 아이들|K;Come Back Home|서태지와 아이들|K;Monster|드렁큰타이거|K;Fly|에픽하이|K;Love Love Love|에픽하이|K;Born Hater|에픽하이|K;Ring My Bell|다이나믹 듀오|K;출첵|다이나믹 듀오|K;아무노래|지코|K;The Anecdote|이센스|K;METEOR|창모|K;Day Day|비와이|K",
+"R&B":"Beautiful|Crush|K;잊어버리지 마|Crush|K;Instagram|Dean|K;양화대교|Zion.T|K;눈|Zion.T|K;야생화|박효신|K;눈의 꽃|박효신|K;Heaven|에일리|K;Fine|태연|K;I|태연|K;썸|소유 & 정기고|K;All I Wanna Do|Jay Park|K;Square|백예린|K;Bye bye my blue|백예린|K",
+"Folk":"서른 즈음에|김광석|K;이등병의 편지|김광석|K;먼지가 되어|김광석|K;사랑했지만|김광석|K;아침이슬|양희은|K;한계령|양희은|K;여수 밤바다|버스커버스커|K;벚꽃 엔딩|버스커버스커|K",
+"Pop":"Blueming|아이유|K;Celebrity|아이유|K;밤편지|아이유|K;밤양갱|비비|K;신호등|이무진|K;좋니|윤종신|K;그녀는 예뻤다|박진영|K;거리에서|성시경|K;두 사람|성시경|K;달팽이|패닉|K;하늘을 달리다|이적|K;Bounce|조용필|K;단발머리|조용필|K;킬리만자로의 표범|조용필|K;여행을 떠나요|조용필|K;사랑은 늘 도망가|임영웅|K",
+"K-pop":"Gee|소녀시대;Tell Me|Wonder Girls;Haru Haru|BIGBANG;Fantastic Baby|BIGBANG;Bang Bang Bang|BIGBANG;I Am the Best|2NE1;Ring Ding Dong|SHINee;Mirotic|TVXQ;Sorry, Sorry|Super Junior;Mister|KARA;DDU-DU DDU-DU|BLACKPINK;Kill This Love|BLACKPINK;Cheer Up|TWICE;TT|TWICE;Psycho|Red Velvet;Red Flavor|Red Velvet;Growl|EXO;Love Shot|EXO;Spring Day|BTS;Fire|BTS;Boy With Luv|BTS;God’s Menu|Stray Kids;OMG|NewJeans;I AM|IVE;Perfect Night|LE SSERAFIM;Crooked|G-DRAGON;Gentleman|PSY;Super|SEVENTEEN"
+};
+Object.keys(F).forEach(function(g){D[g]=(D[g]?D[g]+";":"")+F[g]});
+var seen={};SONGS.forEach(function(x){seen[(x[0]+"|"+x[1]).toLowerCase()]=1});
+var n=Object.keys(MOODS).length;
+Object.keys(D).forEach(function(g){
+  if(!MOODS[g])MOODS[g]="hsl("+((n++*47)%360)+" 62% 70%)";
+  D[g].split(";").forEach(function(p){var a=p.split("|"),k=(a[0]+"|"+a[1]).toLowerCase();if(a.length<2||seen[k])return;seen[k]=1;SONGS.push([a[0].trim(),a[1].trim(),g,(g==="K-pop"||a[2]==="K")?"국내":"해외"])});
+});
+chips("moods",Object.keys(MOODS),function(){return mood},function(v){mood=v;document.querySelector(".lab").style.background=MOODS[v]});
+})();
+</script>
+<script>
+(function(){
+var SB_URL="",SB_KEY=""; /* Supabase 프로젝트 주소와 anon key를 여기에 넣으면 로그인이 켜져요. 비워 두면 이 기기에서만 학습해요. */
+/*PURE*/
+var CAP=300,LISTS=["played","skipped","liked","disliked","saved"],SEP="\u0001";
+function emptyT(){return {played:[],skipped:[],liked:[],disliked:[],saved:[]}}
+function ent(s){return s[0]+SEP+s[1]+SEP+s[2]}
+function norm(t){var o=emptyT();LISTS.forEach(function(k){o[k]=((t&&Array.isArray(t[k]))?t[k]:[]).filter(function(x){return typeof x==="string"}).slice(-CAP);if(k==="saved")o[k]=o[k].filter(function(x,i,r){return r.indexOf(x)===i})});return o}
+function cat(a,b){var o=emptyT();LISTS.forEach(function(k){o[k]=a[k].concat(b[k]).slice(-CAP);if(k==="saved")o[k]=o[k].filter(function(x,i,r){return r.indexOf(x)===i})});return o}
+function score(T){var A={},G={},D={};
+  function add(l,wa,wg,d){l.forEach(function(e){var p=e.split(SEP);A[p[1]]=(A[p[1]]||0)+wa;G[p[2]]=(G[p[2]]||0)+wg;if(d)D[p[0]+SEP+p[1]]=1})}
+  add(T.played,1,.5);add(T.liked,2,1);add(T.skipped,-.7,-.3);add(T.disliked,-2.5,-1,true);add(T.saved,1.5,.8,true);
+  return {A:A,G:G,D:D}}
+function weight(sc,s){var w=1+1.2*(sc.A[s[1]]||0)+.6*(sc.G[s[2]]||0);if(sc.D[s[0]+SEP+s[1]])w*=.05;return Math.min(8,Math.max(.1,w))}
+function choose(arr,T,rnd){
+  var sc=score(T),pool=arr.filter(function(s){return !sc.D[s[0]+SEP+s[1]]});if(!pool.length)pool=arr;
+  if(rnd()<.15)return pool[Math.floor(rnd()*pool.length)];
+  var ws=pool.map(function(s){return weight(sc,s)}),tot=ws.reduce(function(a,b){return a+b},0),r=rnd()*tot;
+  for(var i=0;i<pool.length;i++){r-=ws[i];if(r<=0)return pool[i]}return pool[pool.length-1]}
+function validId(id){return /^[a-z0-9_]{3,20}$/.test(id)}
+function mail(id){return id+"@oneulsong.example.com"}
+/*END*/
+var KC="song-taste-v3",T=emptyT(),uid=null,sb=null,user=null,cur=null,curPlayed=false,wait=null,st=null,box=document.getElementById("acct"),note=null,ready=false;
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+try{var c0=JSON.parse(localStorage.getItem(KC)||"null");if(c0&&c0.t){T=norm(c0.t);uid=c0.uid||null}}catch(e){}
+function wc(){try{localStorage.setItem(KC,JSON.stringify({uid:uid,t:T}))}catch(e){}renderSaved()}
+function isSaved(s){return T.saved.indexOf(ent(s))>=0}
+function toggleSave(s){var e=ent(s),i=T.saved.indexOf(e);if(i<0)T.saved.push(e);else T.saved.splice(i,1);T.saved=T.saved.slice(-CAP);wc();push();info()}
+window.__toggleSave=toggleSave;
+function renderSaved(){
+  var box=document.getElementById("savedbox"),ul=document.getElementById("savedlist");if(!box||!ul)return;
+  ul.textContent="";box.hidden=!T.saved.length;
+  T.saved.slice().reverse().forEach(function(e){var p=e.split(SEP),li=h("li"),l=h("div"),st=h("strong",null,p[0]),ar=h("span",null,"  "+p[1]);ar.style.textAlign="left";l.appendChild(st);l.appendChild(ar);
+    var r=h("div"),a=h("a",null,"듣기");a.href="https://www.youtube.com/results?search_query="+encodeURIComponent(p[1]+" "+p[0]);a.target="_blank";a.rel="noopener";
+    var x=h("button","x","삭제");x.type="button";x.onclick=function(){toggleSave([p[0],p[1],p[2]])};r.appendChild(a);r.appendChild(x);li.appendChild(l);li.appendChild(r);ul.appendChild(li)})}
+function info(){var e=document.getElementById("tinfo");if(e)e.textContent="들어본 곡 "+T.played.length+" · 좋아요 "+T.liked.length+" · 싫어요 "+T.disliked.length+" · 저장 "+T.saved.length}
+function msg(x){if(note)note.textContent=x}
+function push(){localSave();if(!sb||!user)return;clearTimeout(st);st=setTimeout(function(){sb.from("profiles").upsert({id:user.id,taste:T,updated_at:new Date().toISOString()}).then(function(r){if(r.error)msg("서버 저장에 실패했어요. 인터넷을 확인해 주세요.")})},1000)}
+function sig(k,s){T[k].push(ent(s));T[k]=T[k].slice(-CAP);wc();push();info()}
+window.__weighted=function(arr){return choose(arr,T,Math.random)};
+window.__shown=function(p){cur=p;curPlayed=false};
+window.__next=function(){if(wait){clearTimeout(wait);wait=null}if(cur&&!curPlayed)sig("skipped",cur)};
+function played(){if(wait&&cur&&!curPlayed){clearTimeout(wait);wait=null;curPlayed=true;sig("played",cur)}}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")played()});
+window.addEventListener("pagehide",played);
+document.getElementById("card").addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.play");if(a&&cur&&!curPlayed){if(wait)clearTimeout(wait);wait=setTimeout(function(){wait=null},30000)}});
+new MutationObserver(function(){
+  var c=document.getElementById("card");if(!cur||!c.querySelector(".title")||c.querySelector(".fb"))return;
+  var fb=h("div","fb");
+  [["👍 좋아요","liked"],["👎 별로예요","disliked"]].forEach(function(p){var b=h("button","chip",p[0]);b.type="button";b.onclick=function(){sig(p[1],cur);b.textContent="반영했어요";b.disabled=true};fb.appendChild(b)});
+  var sv=h("button","chip",isSaved(cur)?"♥ 저장됨":"♡ 저장");sv.type="button";sv.onclick=function(){toggleSave(cur);sv.textContent=isSaved(cur)?"♥ 저장됨":"♡ 저장"};fb.appendChild(sv);
+  c.appendChild(fb)}).observe(document.getElementById("card"),{childList:true});
+function attach(u){
+  user=u;
+  sb.from("profiles").select("taste").eq("id",u.id).maybeSingle().then(function(r){
+    if(r.error){msg("불러오기에 실패했어요. 다시 시도해 주세요.");return}
+    var sv=r.data?norm(r.data.taste):null,had=uid;
+    if(had===null)T=sv?cat(sv,T):T;else if(had===u.id)T=sv||T;else T=sv||emptyT();
+    uid=u.id;wc();if(!sv||had===null)push();render()})}
+function out(){if(!sb){localSave();try{localStorage.removeItem(LS)}catch(e){}user=null;uid=null;T=emptyT();wc();render();return}sb.auth.signOut().then(function(){user=null;uid=null;T=emptyT();wc();render()})}
+function authErr(m){m=String(m||"");if(/registered|already/i.test(m))return"이미 있는 아이디예요.";if(/invalid login|credentials/i.test(m))return"아이디 또는 비밀번호가 틀려요.";if(/password/i.test(m))return"비밀번호는 6자 이상이어야 해요.";if(/rate|too many/i.test(m))return"잠시 뒤에 다시 시도해 주세요.";return"문제가 생겼어요. 다시 시도해 주세요."}
+var LA="song-accts-v1",LS="song-session-v1";
+function accts(){try{return JSON.parse(localStorage.getItem(LA)||"{}")||{}}catch(e){return{}}}
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
+function hashPw(salt,pw){if(!(window.crypto&&crypto.subtle))return Promise.reject(new Error("nocrypto"));return crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+pw)).then(hex)}
+function localSave(){if(user&&String(user.id).indexOf("local:")===0){try{localStorage.setItem("song-taste-u-"+user.id.slice(6),JSON.stringify(T))}catch(e){}}}
+function localAttach(id){user={id:"local:"+id,email:id+"@local"};var sv=null;try{var r=localStorage.getItem("song-taste-u-"+id);if(r)sv=norm(JSON.parse(r))}catch(e){}
+  var had=uid;if(had===null)T=sv?cat(sv,T):T;else if(had==="local:"+id)T=sv||T;else T=sv||emptyT();
+  uid="local:"+id;wc();localSave();try{localStorage.setItem(LS,id)}catch(e){}render()}
+function nocrypto(){msg("이 브라우저에서는 비밀번호를 안전하게 처리할 수 없어요. https 주소로 열어 주세요.")}
+function localAuth(up,id,pw){var A=accts();
+  if(up){if(A[id]){msg("이미 있는 아이디예요.");return}var salt=Math.random().toString(36).slice(2)+Date.now().toString(36);
+    hashPw(salt,pw).then(function(hh){A[id]={s:salt,h:hh};try{localStorage.setItem(LA,JSON.stringify(A))}catch(e){msg("이 브라우저에서는 저장할 수 없어요.");return}localAttach(id)}).catch(nocrypto)}
+  else{if(!A[id]){msg("아이디 또는 비밀번호가 틀려요.");return}
+    hashPw(A[id].s,pw).then(function(hh){if(hh!==A[id].h){msg("아이디 또는 비밀번호가 틀려요.");return}localAttach(id)}).catch(nocrypto)}}
+function render(){
+  box.hidden=false;box.textContent="";note=null;
+  if(user){var nm=(user.email||"").split("@")[0];box.appendChild(h("span","tinfo",nm+"님 로그인됨 · "));var t=h("span","tinfo");t.id="tinfo";box.appendChild(t);
+    var lo=h("button","chip","로그아웃");lo.type="button";lo.onclick=out;box.appendChild(lo);note=h("p","note",sb?"":"이 기기 안에서만 저장돼요.");note.style.width="100%";box.appendChild(note);info();return}
+  var open=h("button","chip","로그인 / 회원가입");open.type="button";box.appendChild(open);
+  var p=h("div","panel");p.hidden=true;
+  var i1=h("input","aiq");i1.placeholder="아이디 (영문 소문자·숫자·_ 3~20자)";i1.maxLength=20;i1.autocomplete="username";i1.autocapitalize="none";i1.setAttribute("aria-label","아이디");
+  var i2=h("input","aiq");i2.type="password";i2.placeholder="비밀번호 (6자 이상)";i2.autocomplete="current-password";i2.setAttribute("aria-label","비밀번호");
+  var row=h("div","row"),b1=h("button","chip","로그인"),b2=h("button","chip","회원가입");b1.type=b2.type="button";row.appendChild(b1);row.appendChild(b2);
+  note=h("p","note",sb?"":"이 기기 안에서만 저장돼요. 다른 기기로는 이어지지 않아요.");p.appendChild(i1);p.appendChild(i2);p.appendChild(row);p.appendChild(note);box.appendChild(p);
+  open.onclick=function(){p.hidden=!p.hidden};
+  function go(up){var id=i1.value.trim().toLowerCase(),pw=i2.value;
+    if(!validId(id)){msg("아이디는 영문 소문자·숫자·_ 로 3~20자예요.");return}if(pw.length<6){msg("비밀번호는 6자 이상이에요.");return}
+    if(!sb){localAuth(up,id,pw);return}msg("처리 중...");var q=up?sb.auth.signUp({email:mail(id),password:pw}):sb.auth.signInWithPassword({email:mail(id),password:pw});
+    q.then(function(r){if(r.error){msg(authErr(r.error.message));return}var u=r.data&&(r.data.session&&r.data.session.user);if(!u){msg("가입은 됐지만 로그인되지 않았어요. 관리자가 이메일 확인 설정을 꺼야 해요.");return}attach(u)}).catch(function(){msg("인터넷 연결을 확인해 주세요.")})}
+  b1.onclick=function(){go(false)};b2.onclick=function(){go(true)}}
+renderSaved();
+if(SB_URL&&SB_KEY){
+  var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
+  s.onload=function(){sb=window.supabase.createClient(SB_URL,SB_KEY);
+    sb.auth.getSession().then(function(r){var se=r.data&&r.data.session;if(se)attach(se.user);else{if(uid!==null){uid=null;T=emptyT();wc()}render()}})};
+  s.onerror=function(){};document.head.appendChild(s)}else{var ls=null;try{ls=localStorage.getItem(LS)}catch(e){}if(ls&&accts()[ls])localAttach(ls);else{if(uid!==null){uid=null;T=emptyT();wc()}render()}}
+})();
+</script>
+</body>
+</html>
